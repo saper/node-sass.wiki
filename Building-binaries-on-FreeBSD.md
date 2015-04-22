@@ -87,7 +87,7 @@ FreeBSD version | architecture | Environment name
 
 - [ ] Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
-- [ ] Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+- [ ] Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
 
 - [ ] Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
