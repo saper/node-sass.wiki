@@ -77,7 +77,7 @@ FreeBSD version | architecture | Environment name
 9.3-RELEASE-p12  |  i386  |  iojs42_9_3_i386
 
 #How to update and maintain the custom `node-sass` port
-- [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
+- [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures. Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
 
 - [ ] Check if `www/npm` port has been updated in the [main ports tree](https://svnweb.freebsd.org/ports/head/www/npm). Update custom npm accordingly if this happened.
 
