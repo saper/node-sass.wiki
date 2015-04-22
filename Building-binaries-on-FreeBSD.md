@@ -21,6 +21,12 @@ Port name | Description
 `textproc/sassc` | sassc to match the updated libsass
 `textproc/node-sass` | Instructions how to build node-sass (depends on the libsass port)
 
+Because `www/npm` already exists in the official FreeBSD tree we need to have
+a higher version number in our custom port, which is easily achieved by bumping up
+`PORTREVISION`. If we have an older `npm` version, portshaker complains:
+
+    www/npm: port version going backward (I will not merge this port)!
+
 # Challenges to using FreeBSD ports infrastructure
 
 FreeBSD port building is split into certain well-defined phases, like `fetch`, `depend`, `extract`, building and `stage` and `install`. Every phase has its own restrictions - for example during extract/build and later
@@ -71,27 +77,27 @@ FreeBSD version | architecture | Environment name
 9.3-RELEASE-p12  |  i386  |  iojs42_9_3_i386
 
 #How to update and maintain the custom `node-sass` port
-1. Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
+- [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
 
-3. To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance. This file must contain all dependencies and the current version, but must not contain `node-sass` custom build scripts.
+- [ ] Check if `www/npm` port has been updated in the [main ports tree](https://svnweb.freebsd.org/ports/head/www/npm). Update custom npm accordingly if this happened.
 
-4. Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
+- [ ] To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance. This file must contain all dependencies and the current version, but must not contain `node-sass` custom build scripts.
 
-5. Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
+- [ ] Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
 
-6. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+- [ ] Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
-7. Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
+- [ ] Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+
+- [ ] Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
 (...)
 
-9. Update version number in the `nodesass-repack.sh` script.
+- [ ] Update version number in the `nodesass-repack.sh` script.
 
 #Building process
 
 1. [A shell script](https://gist.github.com/saper/f7086d4d5c6cece1f778) is used to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE.
-
-
 
 2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using a [nodesass-repack.sh](https://gist.github.com/cbdc7cf660951853166e) script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
 
