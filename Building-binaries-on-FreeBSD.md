@@ -93,7 +93,12 @@ FreeBSD version | architecture | Environment name
 
 - [ ] Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
-(...)
+- [ ] Build the port without using poudriere by running `make stage`
+
+- [ ] Update the `pkg-plist` by running
+    ( cd `make -V STAGEDIR`/usr/local && find bin lib -type f -o -type l ) | sort | grep -v vendor > pkg-plist
+
+- [ ] Add `@dir lib/node_modules/node-sass/src/libsass` and `@dir lib/node_modules/node-sass/test/fixtures/spec` entries to `pkg-plist`
 
 - [ ] Update version number in the `nodesass-repack.sh` script.
 
