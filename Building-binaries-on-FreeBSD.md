@@ -96,9 +96,10 @@ FreeBSD version | architecture | Environment name
 - [ ] Build the port without using poudriere by running `make stage`
 
 - [ ] Update the `pkg-plist` by running
+
     ( cd `make -V STAGEDIR`/usr/local && find bin lib -type f -o -type l ) | sort | grep -v vendor > pkg-plist
 
-- [ ] Add `@dir lib/node_modules/node-sass/src/libsass` and `@dir lib/node_modules/node-sass/test/fixtures/spec` entries to `pkg-plist`
+- [ ] Add `@dir lib/node_modules/node-sass/src/libsass` and `@dir lib/node_modules/node-sass/test/fixtures/spec` entries at the end of the `pkg-plist` file.
 
 - [ ] Update version number in the `nodesass-repack.sh` script.
 
