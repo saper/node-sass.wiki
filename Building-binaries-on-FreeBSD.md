@@ -71,14 +71,17 @@ FreeBSD version | architecture | Environment name
 9.3-RELEASE-p12  |  i386  |  iojs42_9_3_i386
 
 #How to update and maintain the custom `node-sass` port
+1. Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
 
-1. To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance. This file must contain all dependencies and the current version, but must not contain `node-sass` custom build scripts.
+3. To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance. This file must contain all dependencies and the current version, but must not contain `node-sass` custom build scripts.
 
-2. Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
+4. Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
 
-3. Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
+5. Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
-4. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+6. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+
+7. Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
 (...)
 
