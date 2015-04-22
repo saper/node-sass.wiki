@@ -78,7 +78,7 @@ FreeBSD version | architecture | Environment name
 
 3. Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
-4. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch.
+4. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo]https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
 
 (...)
 
