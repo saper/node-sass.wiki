@@ -33,9 +33,63 @@ Since poudriere enforces the above restrictions (network access, etc.) during bu
 fails at the `npm install` stage when trying to resolve DNS hostname. If all dependencies are provided
 in advance, npm proceeds with the installation using locally cached files and does not try to access the network.
 
-To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance.
+#Environments available
 
+We can build binaries for FreeBSD 8.4, 9.3 and 10.1. For official binaries
+we ship only 10.1 binaries because 8.4 and 9.3 ship only gcc 4.2.1 by
+default and we need newer C++ runtime (`stdlibc++` library).
+The packages for 8.4 and 9.3 are build and tested; but putting them
+into node-sass binary distribution is currently not possible; see
+sass/node-sass#733 for more details. Using node-sass is perfectly
+possible on those platforms if the newer gcc is installed.
 
-Shell script to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE:
+FreeBSD version | architecture | Environment name
+----- | ----- | -----
+10.1-RELEASE-p6  |  amd64  |  iojs_10_1_amd64
+10.1-RELEASE-p6  |  amd64  |  nodejs010_10_1_amd64
+10.1-RELEASE-p6  |  amd64  |  nodejs_10_1_amd64
+10.1-RELEASE-p6  |  i386  |  iojs_10_1_i386
+10.1-RELEASE-p6  |  i386  |  nodejs010_10_1_i386
+10.1-RELEASE-p6  |  i386  |  nodejs_10_1_i386
+10.1-RELEASE-p8  |  amd64  |  iojs42_10_1_amd64
+10.1-RELEASE-p8  |  i386  |  iojs42_10_1_i386
+8.4-RELEASE-p24  |  amd64  |  iojs_8_4_amd64
+8.4-RELEASE-p24  |  amd64  |  nodejs010_8_4_amd64
+8.4-RELEASE-p24  |  amd64  |  nodejs_8_4_amd64
+8.4-RELEASE-p24  |  i386  |  iojs_8_4_i386
+8.4-RELEASE-p24  |  i386  |  nodejs010_8_4_i386
+8.4-RELEASE-p24  |  i386  |  nodejs_8_4_i386
+8.4-RELEASE-p26  |  amd64  |  iojs42_8_4_amd64
+8.4-RELEASE-p26  |  i386  |  iojs42_8_4_i386
+9.3-RELEASE-p10  |  amd64  |  iojs_9_3_amd64
+9.3-RELEASE-p10  |  amd64  |  nodejs010_9_3_amd64
+9.3-RELEASE-p10  |  amd64  |  nodejs_9_3_amd64
+9.3-RELEASE-p10  |  i386  |  iojs_9_3_i386
+9.3-RELEASE-p10  |  i386  |  nodejs010_9_3_i386
+9.3-RELEASE-p10  |  i386  |  nodejs_9_3_i386
+9.3-RELEASE-p12  |  amd64  |  iojs42_9_3_amd64
+9.3-RELEASE-p12  |  i386  |  iojs42_9_3_i386
+
+#How to update and maintain the custom `node-sass` port
+
+1. To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance. This file must contain all dependencies and the current version, but must not contain `node-sass` custom build scripts.
+
+2. Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
+
+3. Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
+
+4. Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch.
+
+(...)
+
+9. Update version number in the `nodesass-repack.sh` script.
+
+#Building process
+
+1. Shell script to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE:
 
 https://gist.github.com/saper/f7086d4d5c6cece1f778
+
+2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using `nodesass-repack.sh` script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
+
+https://gist.github.com/cbdc7cf660951853166e
