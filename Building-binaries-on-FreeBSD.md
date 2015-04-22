@@ -20,3 +20,16 @@ Port name | Description
 `textproc/libsass` | updated libsass FreeBSD port
 `textproc/sassc` | sassc to match the updated libsass
 `textproc/node-sass` | Instructions how to build node-sass (depends on the libsass port)
+
+# Challenges to using FreeBSD ports infrastructure
+
+FreeBSD port building is split into certain well-defined phases, like `fetch`, `depend`, `extract`, building and `stage` and `install`. Every phase has its own restrictions - for example during extract/build and later
+we are not supposed to have network access. Ports working directories can be written during extraction phase and later. This is a much more strict model than that one used by the npm, where fetching of dependencies is mixed with the construction of the package. To work this around we try to fetch all dependencies in advance
+into a download directory that serves also as the npm package cache. `NPM_CONFIG_CACHE` is set to this directory (usually `/usr/ports/distfiles/npm`) to achieve this.
+
+Also node development files (headers etc.) that are required by `node-gyp` are provided beforehand (by installing the `misc/node-gyp-headers` port and setting `HOME` enviroment variable is set to `/usr/local//share/node-gyp` which contains a `.node-gyp` subdirectory needed to feed `node-gyp`.
+
+Since poudriere enforces the above restrictions (network access, etc.) during build the building machine
+fails at the `npm install` stage when trying to resolve DNS hostname. If all dependencies are provided
+in advance, npm proceeds with the installation using locally cached files and does not try to access the network.
+
