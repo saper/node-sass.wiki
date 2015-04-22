@@ -9,3 +9,14 @@ Another tools being used is [portshaker](https://github.com/smortex/portshaker/)
 #Custom ports tree
 
 Since `node-sass` and many npm packages are not yet part of the official FreeBSD ports tree, we maintain a [custom ports tree](http://github.com/saper/ports-exp) which contains the necessary elements. That's why we need portshaker to combine the official tree (containing python, compilers, node) and the custom tree.
+
+We currently have the following custom ports:
+
+Port name | Description
+----- | -----
+`misc/node-gyp-headers` | Development headers for various `node` and `iojs` versions
+`www/iojs42` | Old version of io.js 1.0.4 to build binaries for `NODE_MODULE_VERSION` == 42
+`www/npm` | npm port modified to support io.js 1.0.4 as well as to workaround [segfault in i386 environment](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198350)
+`textproc/libsass` | updated libsass FreeBSD port
+`textproc/sassc` | sassc to match the updated libsass
+`textproc/node-sass` | Instructions how to build node-sass (depends on the libsass port)
