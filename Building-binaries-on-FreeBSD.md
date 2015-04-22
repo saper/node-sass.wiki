@@ -33,3 +33,9 @@ Since poudriere enforces the above restrictions (network access, etc.) during bu
 fails at the `npm install` stage when trying to resolve DNS hostname. If all dependencies are provided
 in advance, npm proceeds with the installation using locally cached files and does not try to access the network.
 
+To bootstrap the process we provide a [stub `package.json` file](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/files/package.json) to pre-download all the dependencies in advance.
+
+
+Shell script to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE:
+
+https://gist.github.com/saper/f7086d4d5c6cece1f778
