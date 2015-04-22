@@ -109,3 +109,51 @@ FreeBSD version | architecture | Environment name
 1. [A shell script](https://gist.github.com/saper/f7086d4d5c6cece1f778) is used to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE.
 
 2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using a [nodesass-repack.sh](https://gist.github.com/cbdc7cf660951853166e) script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
+
+# Sample poudriere build log
+
+An example for a successful poudriere output for io.js 1.0.4 32-bit:
+
+````
+[00:00:01] ====>> Creating the reference jail... done
+[00:01:06] ====>> Mounting system devices for iojs42_10_1_i386-exp
+[00:01:06] ====>> Mounting ports/packages/distfiles
+[00:01:06] ====>> Stashing existing package repository
+[00:01:07] ====>> Mounting ccache from: /usr/obj/cache
+[00:01:07] ====>> Mounting packages from: /usr/local/poudriere/data/packages/iojs42_10_1_i386-exp
+[00:01:07] ====>> Mounting /var/db/ports from: /usr/local/etc/poudriere.d/iojs42_10_1_i386-options
+[00:01:07] ====>> Appending to make.conf: /usr/local/etc/poudriere.d/make.conf
+[00:01:07] ====>> Appending to make.conf: /usr/local/etc/poudriere.d/exp-make.conf
+[00:01:07] ====>> Appending to make.conf: /usr/local/etc/poudriere.d/iojs42_10_1_i386-make.conf
+/etc/resolv.conf -> /usr/local/poudriere/data/.m/iojs42_10_1_i386-exp/ref/etc/resolv.conf
+[00:01:07] ====>> Starting jail iojs42_10_1_i386-exp
+[00:01:07] ====>> Logs: /usr/local/poudriere/data/logs/bulk/iojs42_10_1_i386-exp/2015-04-22_10h02m02s
+[00:01:07] ====>> Loading MOVED
+[00:01:07] ====>> Calculating ports order and dependencies
+[00:01:13] ====>> Sanity checking the repository
+[00:01:13] ====>> Checking packages for incremental rebuild needed
+[00:01:15] ====>> Deleting stale symlinks
+[00:01:15] ====>> Deleting empty directories
+[00:01:15] ====>> Cleaning the build queue
+[00:01:16] ====>> Recording filesystem state for prepkg... done
+[00:01:17] ====>> Building 1 packages using 1 builders
+[00:01:17] ====>> Starting/Cloning builders
+[00:01:49] ====>> Hit CTRL+t at any time to see build progress and stats
+[00:01:50] ====>> [01][00:00:00] Starting build of textproc/node-sass
+[00:03:48] ====>> [01][00:01:58] Finished build of textproc/node-sass: Success
+[00:03:50] ====>> Stopping 1 builders
+iojs42_10_1_i386-exp-job-01: removed
+iojs42_10_1_i386-exp-job-01-n: removed
+[00:03:58] ====>> Creating pkgng repository
+Creating repository in /tmp/packages: 100%
+Packing files for repository: 100%
+[00:03:59] ====>> Committing packages to repository
+[00:03:59] ====>> Removing old packages
+[00:03:59] ====>> Built ports: textproc/node-sass
+[iojs42_10_1_i386-exp] [2015-04-22_10h02m02s] [committing:] Queued: 1  Built: 1  Failed: 0  Skipped: 0  Ignored: 0  Tobuild: 0   Time: 00:02:52
+[00:03:59] ====>> Logs: /usr/local/poudriere/data/logs/bulk/iojs42_10_1_i386-exp/2015-04-22_10h02m02s
+[00:03:59] ====>> Cleaning up
+iojs42_10_1_i386-exp: removed
+iojs42_10_1_i386-exp-n: removed
+[00:04:00] ====>> Umounting file systems
+````
