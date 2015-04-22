@@ -85,9 +85,11 @@ FreeBSD version | architecture | Environment name
 
 - [ ] Push the release version into the [FreeBSD git tree](https://github.com/saper/node-sass/tree/FreeBSD). Note the last commit identifier.
 
+- [ ] Delete old distfiles by running `make distclean` and delete the `distinfo` file.
+
 - [ ] Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
-- [ ] Delete `distinfo` file and run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
+- [ ] Run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
 
 - [ ] Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
@@ -100,4 +102,3 @@ FreeBSD version | architecture | Environment name
 1. [A shell script](https://gist.github.com/saper/f7086d4d5c6cece1f778) is used to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE.
 
 2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using a [nodesass-repack.sh](https://gist.github.com/cbdc7cf660951853166e) script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
-
