@@ -86,10 +86,9 @@ FreeBSD version | architecture | Environment name
 
 #Building process
 
-1. Shell script to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE:
+1. [A shell script](https://gist.github.com/saper/f7086d4d5c6cece1f778) is used to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE.
 
-https://gist.github.com/saper/f7086d4d5c6cece1f778
 
-2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using `nodesass-repack.sh` script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
 
-https://gist.github.com/cbdc7cf660951853166e
+2. After the packages are built and placed into `/usr/local/poudriere/data/packages/iojs42_10_1_i386-exp/All/node-sass-3.0.0.b7.txz` (and friends) we are using a [nodesass-repack.sh](https://gist.github.com/cbdc7cf660951853166e) script to extract the binaries  only and put them into a checked out directory of https://github.com/sass/node-sass-binaries repository.
+
