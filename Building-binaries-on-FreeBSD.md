@@ -14,7 +14,6 @@ We currently have the following custom ports:
 
 Port name | Description
 ----- | -----
-`misc/node-gyp-headers` | Development headers for various `node` and `iojs` versions
 `www/iojs42` | Old version of io.js 1.0.4 to build binaries for `NODE_MODULE_VERSION` == 42
 `www/iojs44` | io.js version 2.0.0 to build binaries for `NODE_MODULE_VERSION` == 44
 `www/npm` | npm port modified to support io.js 1.0.4 as well as to workaround [segfault in i386 environment](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198350)
@@ -34,7 +33,7 @@ FreeBSD port building is split into certain well-defined phases, like `fetch`, `
 we are not supposed to have network access. Ports working directories can be written during extraction phase and later. This is a much more strict model than that one used by the npm, where fetching of dependencies is mixed with the construction of the package. To work this around we try to fetch all dependencies in advance
 into a download directory that serves also as the npm package cache. `NPM_CONFIG_CACHE` is set to this directory (usually `/usr/ports/distfiles/npm`) to achieve this.
 
-Also node development files (headers etc.) that are required by `node-gyp` are provided beforehand (by installing the `misc/node-gyp-headers` port and setting `HOME` enviroment variable is set to `/usr/local//share/node-gyp` which contains a `.node-gyp` subdirectory needed to feed `node-gyp`.
+We supply node headers and gypi files installed by the FreeBSD node ports to `node-gyp` for perusal.
 
 Since poudriere enforces the above restrictions (network access, etc.) during build the building machine
 fails at the `npm install` stage when trying to resolve DNS hostname. If all dependencies are provided
@@ -97,8 +96,6 @@ FreeBSD version | architecture | Environment name
 - [ ] Update the [Makefile](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/Makefile) to reflect the new version and the commit identifier.
 
 - [ ] Run `make makesum` to fetch the new .tar.gz file. GitHub sometimes has trouble to create a .tar.gz distribution right after pushing the new commit into the branch. [distinfo](https://github.com/saper/ports-exp/blob/master/textproc/node-sass/distinfo) is recreated at this point.
-
-- [ ] Check if there are updates to the FreeBSD [www/iojs](https://svnweb.freebsd.org/ports/head/www/iojs/), [www/node010](https://svnweb.freebsd.org/ports/head/www/node1010) and [www/node](https://svnweb.freebsd.org/ports/head/www/node) ports. If yes, prepare a new release of the [misc/node-gyp-headers](https://github.com/saper/ports-exp/tree/master/misc/node-gyp-headers) port. The easiest way is to start building `node-sass` by hand (not using poudriere) as `root` and see how `node-gyp` updates `/usr/local//share/node-gyp` directory. Package that directory into the new "release" of `misc/node-gyp-headers`.
 
 - [ ] Build the port without using poudriere by running `make stage`
 
