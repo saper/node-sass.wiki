@@ -16,6 +16,7 @@ Port name | Description
 ----- | -----
 `www/iojs42` | Old version of io.js 1.0.4 to build binaries for `NODE_MODULE_VERSION` == 42
 `www/iojs44` | io.js version 2.0.0 to build binaries for `NODE_MODULE_VERSION` == 44
+`www/iojs45` | io.js version 3.0.0 to build binaries for `NODE_MODULE_VERSION` == 45
 `www/npm` | npm port modified to support io.js 1.0.4 as well as to workaround [segfault in i386 environment](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198350)
 `textproc/libsass` | updated libsass FreeBSD port
 `textproc/sassc` | sassc to match the updated libsass
@@ -41,46 +42,36 @@ in advance, npm proceeds with the installation using locally cached files and do
 
 #Environments available
 
-We can build binaries for FreeBSD 8.4, 9.3 and 10.1. For official binaries
-we ship only 10.1 binaries because 8.4 and 9.3 ship only gcc 4.2.1 by
+We can build binaries for FreeBSD 9.3 and 10.1. For official binaries
+we ship only 10.1 binaries because 9.3 ships only with gcc 4.2.1 by
 default and we need newer C++ runtime (`stdlibc++` library).
-The packages for 8.4 and 9.3 are build and tested; but putting them
+The packages for 9.3 are build and tested; but putting them
 into node-sass binary distribution is currently not possible; see
 sass/node-sass#733 for more details. Using node-sass is perfectly
 possible on those platforms if the newer gcc is installed.
 
 FreeBSD version | architecture | Environment name
 ----- | ----- | -----
-10.1-RELEASE-p6  |  amd64  |  iojs_10_1_amd64
-10.1-RELEASE-p6  |  amd64  |  nodejs010_10_1_amd64
-10.1-RELEASE-p6  |  amd64  |  nodejs_10_1_amd64
-10.1-RELEASE-p6  |  i386  |  iojs_10_1_i386
-10.1-RELEASE-p6  |  i386  |  nodejs010_10_1_i386
-10.1-RELEASE-p6  |  i386  |  nodejs_10_1_i386
-10.1-RELEASE-p8  |  amd64  |  iojs42_10_1_amd64
-10.1-RELEASE-p8  |  i386  |  iojs42_10_1_i386
-10.1-RELEASE-p9  |  amd64  |  iojs44_10_1_amd64
-10.1-RELEASE-p9  |  i386  |  iojs44_10_1_i386
-8.4-RELEASE-p24  |  amd64  |  iojs_8_4_amd64
-8.4-RELEASE-p24  |  amd64  |  nodejs010_8_4_amd64
-8.4-RELEASE-p24  |  amd64  |  nodejs_8_4_amd64
-8.4-RELEASE-p24  |  i386  |  iojs_8_4_i386
-8.4-RELEASE-p24  |  i386  |  nodejs010_8_4_i386
-8.4-RELEASE-p24  |  i386  |  nodejs_8_4_i386
-8.4-RELEASE-p26  |  amd64  |  iojs42_8_4_amd64
-8.4-RELEASE-p26  |  i386  |  iojs42_8_4_i386
-8.4-RELEASE-p27  |  amd64  |  iojs44_8_4_amd64
-8.4-RELEASE-p27  |  i386  |  iojs44_8_4_i386
-9.3-RELEASE-p10  |  amd64  |  iojs_9_3_amd64
-9.3-RELEASE-p10  |  amd64  |  nodejs010_9_3_amd64
-9.3-RELEASE-p10  |  amd64  |  nodejs_9_3_amd64
-9.3-RELEASE-p10  |  i386  |  iojs_9_3_i386
-9.3-RELEASE-p10  |  i386  |  nodejs010_9_3_i386
-9.3-RELEASE-p10  |  i386  |  nodejs_9_3_i386
-9.3-RELEASE-p12  |  amd64  |  iojs42_9_3_amd64
-9.3-RELEASE-p12  |  i386  |  iojs42_9_3_i386
-9.3-RELEASE-p13  |  amd64  |  iojs44_9_3_amd64
-9.3-RELEASE-p13  |  i386  |  iojs44_9_3_i386
+10.1-RELEASE-p17  |  amd64  |  iojs_10_1_amd64
+10.1-RELEASE-p17  |  amd64  |  nodejs010_10_1_amd64
+10.1-RELEASE-p17  |  amd64  |  nodejs_10_1_amd64
+10.1-RELEASE-p17  |  i386  |  iojs_10_1_i386
+10.1-RELEASE-p17  |  i386  |  nodejs010_10_1_i386
+10.1-RELEASE-p17  |  i386  |  nodejs_10_1_i386
+10.1-RELEASE-p17  |  amd64  |  iojs42_10_1_amd64
+10.1-RELEASE-p17  |  i386  |  iojs42_10_1_i386
+10.1-RELEASE-p17  |  amd64  |  iojs44_10_1_amd64
+10.1-RELEASE-p17  |  i386  |  iojs44_10_1_i386
+9.3-RELEASE-p22  |  amd64  |  iojs_9_3_amd64
+9.3-RELEASE-p22  |  amd64  |  nodejs010_9_3_amd64
+9.3-RELEASE-p22  |  amd64  |  nodejs_9_3_amd64
+9.3-RELEASE-p22  |  i386  |  iojs_9_3_i386
+9.3-RELEASE-p22  |  i386  |  nodejs010_9_3_i386
+9.3-RELEASE-p22  |  i386  |  nodejs_9_3_i386
+9.3-RELEASE-p22  |  amd64  |  iojs42_9_3_amd64
+9.3-RELEASE-p22  |  i386  |  iojs42_9_3_i386
+9.3-RELEASE-p22  |  amd64  |  iojs44_9_3_amd64
+9.3-RELEASE-p22  |  i386  |  iojs44_9_3_i386
 
 #How to update and maintain the custom `node-sass` port
 - [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures. Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
