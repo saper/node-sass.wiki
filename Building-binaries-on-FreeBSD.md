@@ -80,8 +80,8 @@ FreeBSD version | architecture | Environment name
 9.3-RELEASE-p22  |  i386  |  iojs44_9_3_i386
 9.3-RELEASE-p22  |  amd64  |  iojs45_9_3_amd64
 9.3-RELEASE-p22  |  i386  |  iojs45_9_3_i386
-9.3-RELEASE-p22  |  amd64  |  node46_9_3_amd64
-9.3-RELEASE-p22  |  i386  |  node46_9_3_i386
+9.3-RELEASE-p25  |  amd64  |  node46_9_3_amd64
+9.3-RELEASE-p25  |  i386  |  node46_9_3_i386
 
 #How to update and maintain the custom `node-sass` port
 - [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures. Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
