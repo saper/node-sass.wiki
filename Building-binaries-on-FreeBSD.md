@@ -66,8 +66,8 @@ FreeBSD version | architecture | Environment name
 10.1-RELEASE-p17  |  i386  |  iojs44_10_1_i386
 10.1-RELEASE-p17  |  amd64  |  iojs45_10_1_amd64
 10.1-RELEASE-p17  |  i386  |  iojs45_10_1_i386
-10.1-RELEASE-p17  |  amd64  |  node46_10_1_amd64
-10.1-RELEASE-p17  |  i386  |  node46_10_1_i386
+10.1-RELEASE-p19  |  amd64  |  node46_10_1_amd64
+10.1-RELEASE-p19  |  i386   |  node46_10_1_i386
 9.3-RELEASE-p22  |  amd64  |  iojs_9_3_amd64
 9.3-RELEASE-p22  |  amd64  |  nodejs010_9_3_amd64
 9.3-RELEASE-p22  |  amd64  |  nodejs_9_3_amd64
