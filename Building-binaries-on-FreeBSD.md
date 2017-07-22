@@ -6,7 +6,7 @@ FreeBSD binaries are built using [Poudriere](https://github.com/freebsd/poudrier
 
 Another tool being used is [portshaker](https://github.com/smortex/portshaker/) which helps to merge different FreeBSD port trees and keep them up to date. A [FreeBSD port tree](https://github.com/freebsd/freebsd-ports) describes how applications should be built into binary packages and installed. This is the standard way of building third-party software on FreeBSD.
 
-#Custom ports tree
+# Custom ports tree
 
 Since `node-sass` and many npm packages are not yet part of the official FreeBSD ports tree, we maintain a [custom ports tree](http://github.com/saper/ports-exp) which contains the necessary elements. That's why we need portshaker to combine the official tree (containing python, compilers, node) and the custom tree.
 
@@ -42,7 +42,7 @@ Since poudriere enforces the above restrictions (network access, etc.) during bu
 fails at the `npm install` stage when trying to resolve DNS hostname. If all dependencies are provided
 in advance, npm proceeds with the installation using locally cached files and does not try to access the network.
 
-#Environments available
+# Environments available
 
 We can build binaries for FreeBSD 9.3 and 10.1. For official binaries
 we ship only 10.1 binaries because 9.3 ships only with gcc 4.2.1 by
@@ -83,7 +83,7 @@ FreeBSD version | architecture | Environment name
 9.3-RELEASE-p25  |  amd64  |  node46_9_3_amd64
 9.3-RELEASE-p25  |  i386  |  node46_9_3_i386
 
-#How to update and maintain the custom `node-sass` port
+# How to update and maintain the custom `node-sass` port
 - [ ] Update [libsass](https://github.com/saper/ports-exp/blob/master/textproc/libsass) and [sassc](https://github.com/saper/ports-exp/blob/master/textproc/sassc) ports. Test them on different architectures. Usually trying to run `sassc` in the virtual environment is enough to check if all needed C++ libraries are in place.
 
 - [ ] Check if `www/npm` port has been updated in the [main ports tree](https://svnweb.freebsd.org/ports/head/www/npm). Update custom npm accordingly if this happened.
