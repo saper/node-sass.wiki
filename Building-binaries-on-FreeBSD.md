@@ -109,7 +109,7 @@ FreeBSD version | architecture | Environment name
 
 - [ ] Update version number in the `nodesass-repack.sh` script.
 
-#Building process
+# Building process
 
 1. [A shell script](https://gist.github.com/saper/f7086d4d5c6cece1f778) is used to start poudriere run for i386 and amd64 to build FreeBSD binaries for 10.1-RELEASE.
 
