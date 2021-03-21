@@ -14,12 +14,7 @@ We currently have the following custom ports:
 
 Port name | Description
 ----- | -----
-`www/iojs42` | Old version of io.js 1.0.4 to build binaries for `NODE_MODULE_VERSION` == 42
-`www/iojs44` | io.js version 2.0.0 to build binaries for `NODE_MODULE_VERSION` == 44
-`www/iojs45` | io.js version 3.0.0 to build binaries for `NODE_MODULE_VERSION` == 45
-`www/node46` | node version 4.0.0 to build binaries for `NODE_MODULE_VERSION` == 46
-`www/npm` | npm port modified to support io.js 1.0.4 as well as to workaround [segfault in i386 environment]
-(https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198350)
+`www/npm` | npm port modified to support workaround [segfault in i386 environment](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198350)
 `textproc/libsass` | updated libsass FreeBSD port
 `textproc/sassc` | sassc to match the updated libsass
 `textproc/node-sass` | Instructions how to build node-sass (depends on the libsass port)
